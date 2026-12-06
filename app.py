@@ -14,9 +14,15 @@ DEFAULT = [
  {"title":"Przygotowanie do inwentaryzacji","category":"Inwentaryzacja","keywords":["inwentaryzacja","spis","stan","zapas","liczenie"],"steps":["Zapoznaj się z harmonogramem.","Przygotuj skaner i arkusze spisowe.","Policz towary według indeksu i jednostki.","Zapisz wyniki zgodnie z zasadami firmy.","Zgłoś różnice do weryfikacji."],"warning":"Nie koryguj stanów magazynowych bez zatwierdzenia."}
 ]
 def load_data():
- try:
-  with open("procedures.json",encoding="utf-8") as f: return json.load(f)
- except Exception: return DEFAULT
+    try:
+        with open("procedures.json", encoding="utf-8") as f:
+            data = json.load(f)
+
+        if isinstance(data, list) and len(data) > 0:
+            return data
+        return DEFAULT
+    except Exception:
+        return DEFAULT
 procedures=load_data()
 
 def matches_for(q):
