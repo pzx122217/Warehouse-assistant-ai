@@ -12,6 +12,120 @@ DEFAULT = [
  {"title":"Uszkodzony towar podczas dostawy","category":"Reklamacje i uszkodzenia","keywords":["uszkodzony","uszkodzenie","zniszczony","opakowanie","reklamacja"],"steps":["Oddziel uszkodzony towar od pełnowartościowego.","Wykonaj zdjęcia uszkodzeń i opakowania.","Zapisz liczbę uszkodzonych sztuk.","Poinformuj przełożonego.","Przygotuj protokół szkody zgodnie z procedurą firmy."],"warning":"Nie wyrzucaj opakowania ani nie utylizuj towaru przed otrzymaniem decyzji."},
  {"title":"Kompletowanie zamówienia","category":"Kompletacja","keywords":["kompletacja","kompletowanie","zamówienie","picking"],"steps":["Sprawdź numer zamówienia.","Zweryfikuj lokalizację produktu w systemie.","Pobierz właściwy indeks i wariant.","Porównaj ilość z listą kompletacyjną.","Potwierdź operację zgodnie z instrukcją WMS."],"warning":"Nie zastępuj brakującego produktu samodzielnie."},
  {"title":"Przygotowanie do inwentaryzacji","category":"Inwentaryzacja","keywords":["inwentaryzacja","spis","stan","zapas","liczenie"],"steps":["Zapoznaj się z harmonogramem.","Przygotuj skaner i arkusze spisowe.","Policz towary według indeksu i jednostki.","Zapisz wyniki zgodnie z zasadami firmy.","Zgłoś różnice do weryfikacji."],"warning":"Nie koryguj stanów magazynowych bez zatwierdzenia."}
+
+,
+ {
+  "title": "Awaria skanera magazynowego",
+  "category": "Sprzęt magazynowy",
+  "keywords": ["skaner", "awaria skanera", "nie działa skaner", "kod kreskowy", "nie odczytuje", "czytnik"],
+  "steps": [
+   "Sprawdź poziom naładowania baterii urządzenia.",
+   "Sprawdź, czy skaner jest prawidłowo połączony z systemem.",
+   "Uruchom ponownie urządzenie.",
+   "Sprawdź, czy problem dotyczy jednego kodu, czy wszystkich produktów.",
+   "Zgłoś awarię przełożonemu lub działowi IT.",
+   "Do czasu naprawy korzystaj z zastępczej procedury firmy."
+  ],
+  "warning": "Nie potwierdzaj operacji magazynowych bez ich faktycznego wykonania."
+ },
+ {
+  "title": "Awaria systemu WMS",
+  "category": "Systemy informatyczne",
+  "keywords": ["WMS", "system nie działa", "brak dostępu", "system magazynowy", "błąd systemu", "logowanie"],
+  "steps": [
+   "Sprawdź, czy urządzenie ma połączenie z siecią.",
+   "Spróbuj ponownie zalogować się do systemu.",
+   "Zapisz komunikat błędu, jeśli się pojawił.",
+   "Poinformuj przełożonego lub dział IT.",
+   "Wstrzymaj operacje wymagające potwierdzenia w systemie.",
+   "Postępuj zgodnie z procedurą awaryjną firmy."
+  ],
+  "warning": "Nie wprowadzaj zmian w stanach magazynowych na własną rękę."
+ },
+ {
+  "title": "Towar znajduje się w złej lokalizacji",
+  "category": "Składowanie",
+  "keywords": ["zła lokalizacja", "błędna lokalizacja", "inne miejsce", "zła półka", "lokalizacja towaru"],
+  "steps": [
+   "Sprawdź indeks i oznaczenie produktu.",
+   "Porównaj fizyczną lokalizację z informacją w systemie.",
+   "Upewnij się, że produkt nie został odłożony do sąsiedniej lokalizacji.",
+   "Zgłoś niezgodność przełożonemu.",
+   "Przenieś towar tylko zgodnie z otrzymaną instrukcją.",
+   "Zaktualizuj lokalizację w systemie zgodnie z uprawnieniami."
+  ],
+  "warning": "Nie zmieniaj lokalizacji w systemie bez potwierdzenia rzeczywistego położenia towaru."
+ },
+ {
+  "title": "Pomyłka podczas kompletacji zamówienia",
+  "category": "Kompletacja",
+  "keywords": ["pomyłka kompletacja", "zły produkt", "niewłaściwy produkt", "pomyłka produktu", "błędny indeks"],
+  "steps": [
+   "Wstrzymaj dalsze przygotowanie błędnego zamówienia.",
+   "Porównaj produkt z listą kompletacyjną.",
+   "Sprawdź indeks, wariant i ilość produktu.",
+   "Oddziel niewłaściwie pobrany towar.",
+   "Poinformuj osobę odpowiedzialną za kompletację.",
+   "Popraw zamówienie zgodnie z instrukcją firmy."
+  ],
+  "warning": "Nie wysyłaj zamówienia, dopóki nie zostanie zweryfikowana jego poprawność."
+ },
+ {
+  "title": "Brak towaru podczas kompletacji",
+  "category": "Kompletacja",
+  "keywords": ["brak towaru", "brak produktu", "brak na półce", "nie ma produktu", "pusta półka"],
+  "steps": [
+   "Sprawdź, czy znajdujesz się we właściwej lokalizacji.",
+   "Zweryfikuj indeks produktu.",
+   "Sprawdź, czy towar nie znajduje się w innej lokalizacji.",
+   "Poinformuj przełożonego o braku produktu.",
+   "Zapisz niezgodność zgodnie z procedurą firmy.",
+   "Poczekaj na decyzję dotyczącą dalszej kompletacji."
+  ],
+  "warning": "Nie zastępuj brakującego produktu innym bez zgody osoby odpowiedzialnej."
+ },
+ {
+  "title": "Różnice podczas inwentaryzacji",
+  "category": "Inwentaryzacja",
+  "keywords": ["różnica inwentaryzacyjna", "niezgodny stan", "różnica stanu", "stan magazynowy", "stan się nie zgadza"],
+  "steps": [
+   "Ponownie przelicz towar.",
+   "Sprawdź indeks i jednostkę miary.",
+   "Porównaj wynik z danymi w systemie.",
+   "Sprawdź, czy nie wystąpiły niezaksięgowane operacje.",
+   "Zgłoś różnicę osobie odpowiedzialnej.",
+   "Zapisz wynik ponownej weryfikacji."
+  ],
+  "warning": "Nie koryguj stanów magazynowych bez odpowiedniego zatwierdzenia."
+ },
+ {
+  "title": "Uszkodzenie towaru podczas składowania",
+  "category": "Reklamacje i uszkodzenia",
+  "keywords": ["uszkodzenie w magazynie", "uszkodzony podczas składowania", "upadł towar", "zniszczony produkt", "uszkodzenie produktu"],
+  "steps": [
+   "Zabezpiecz miejsce zdarzenia.",
+   "Oddziel uszkodzony produkt od pozostałego towaru.",
+   "Wykonaj zdjęcia uszkodzeń.",
+   "Zapisz indeks i liczbę uszkodzonych sztuk.",
+   "Poinformuj przełożonego.",
+   "Przygotuj raport uszkodzenia zgodnie z procedurą firmy."
+  ],
+  "warning": "Nie przekazuj uszkodzonego produktu do dalszej sprzedaży ani wysyłki."
+ },
+ {
+  "title": "Awaria wózka magazynowego",
+  "category": "Bezpieczeństwo i sprzęt",
+  "keywords": ["wózek nie działa", "awaria wózka", "wózek widłowy", "usterka wózka", "urządzenie transportowe"],
+  "steps": [
+   "Przerwij korzystanie z niesprawnego urządzenia.",
+   "Zabezpiecz urządzenie przed dalszym użytkowaniem.",
+   "Poinformuj przełożonego o awarii.",
+   "Oznacz urządzenie jako niesprawne zgodnie z zasadami firmy.",
+   "Zgłoś konieczność sprawdzenia urządzenia przez uprawnioną osobę.",
+   "Korzystaj z innego sprawnego urządzenia tylko po uzyskaniu zgody."
+  ],
+  "warning": "Nie próbuj samodzielnie naprawiać urządzenia. Nie używaj niesprawnego wózka."
+ }
 ]
 def load_data():
     try:
