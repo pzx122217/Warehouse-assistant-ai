@@ -138,13 +138,12 @@ def load_data():
     except Exception:
         return DEFAULT
 procedures=load_data()
-st.sidebar.write("Liczba procedur:", len(procedures))
-st.sidebar.write("Wczytane procedury:", [p.get("title") for p in procedures])
+
 def matches_for(q):
  q=q.lower()
  found=[]
  for p in procedures:
-  score=sum(k in q for k in p.get("keywords",[]))
+score = sum(k.lower() in q for k in p.get("keywords", []))
   if score: found.append((score,p))
  return [p for _,p in sorted(found,key=lambda x:x[0],reverse=True)[:2]]
 
