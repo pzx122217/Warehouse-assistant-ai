@@ -73,14 +73,18 @@ with chat:
    if note: st.caption(note)
    st.markdown(answer or local)
    st.download_button("Pobierz odpowiedź TXT",answer or local,"odpowiedz_asystenta.txt")
-  with procs:
+ 
+with procs:
     st.subheader("Przykładowe procedury magazynowe")
- search = st.text_input(
+
+    search = st.text_input(
         "🔎 Wyszukaj procedurę",
         placeholder="Np. uszkodzony towar, dostawa, inwentaryzacja..."
     )
- filtered = procedures
- if search.strip():
+
+    filtered = procedures
+
+    if search.strip():
         phrase = search.lower()
         filtered = [
             p for p in procedures
@@ -88,15 +92,16 @@ with chat:
             or phrase in p["category"].lower()
             or any(phrase in k.lower() for k in p.get("keywords", []))
         ]
-  
-        if filtered:
-            for p in filtered:
-                with st.expander(p["category"] + " — " + p["title"]):
-                    for i, step in enumerate(p["steps"], 1):
-                        st.write(f"{i}. {step}")
-                    st.warning(p["warning"])
-        else:
-            st.info("Nie znaleziono procedury. Spróbuj wpisać inne słowo.")
+
+    if filtered:
+        for p in filtered:
+            with st.expander(p["category"] + " — " + p["title"]):
+                for i, step in enumerate(p["steps"], 1):
+                    st.write(f"{i}. {step}")
+
+                st.warning(p["warning"])
+    else:
+        st.info("Nie znaleziono procedury. Spróbuj wpisać inne słowo.")
 with checks:
     st.subheader("Checklista przed przyjęciem dostawy")
 
