@@ -196,12 +196,23 @@ with chat:
         placeholder="Np. Co zrobić, jeśli liczba sztuk nie zgadza się z dokumentem?"
     )
     use_ai = st.toggle("Użyj AI API, jeśli klucz jest skonfigurowany", value=True)
- if st.button("Uzyskaj odpowiedź",type="primary"):
-  if not q.strip(): st.warning("Najpierw wpisz pytanie.")
-  else:
-   local,found=local_reply(q)
-   answer,note=ai_reply(q,found if found else procedures) if use_ai else (None,None)
-   st.markdown("### Odpowiedź asystenta")
+
+    if st.button("Uzyskaj odpowiedź", type="primary"):
+        if not q.strip():
+            st.warning("Najpierw wpisz pytanie.")
+        else:
+            local, found = local_reply(q)
+            answer, note = ai_reply(q, found if found else procedures) if use_ai else (None, None)
+            st.markdown("### Odpowiedź asystenta")
+            if note:
+                st.caption(note)
+            st.markdown(answer or local)
+            st.download_button(
+                "Pobierz odpowiedź TXT",
+                answer or local,
+                "odpowiedz_asystenta.txt"
+            )
+
    if note: st.caption(note)
    st.markdown(answer or local)
    st.download_button("Pobierz odpowiedź TXT",answer or local,"odpowiedz_asystenta.txt")
