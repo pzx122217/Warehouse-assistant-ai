@@ -172,25 +172,35 @@ def ai_reply(q, context):
  except Exception as e: return None,"Połączenie z AI nie powiodło się ("+type(e).__name__+"). Pokazuję odpowiedź lokalną."
 
 chat,procs,checks,reports=st.tabs(["💬 Zapytaj asystenta","📚 Procedury","☑️ Checklisty","📝 Raport błędu"])
+
 with chat:
- st.subheader("Zadaj pytanie") 
-examples = [
-    "Co zrobić, gdy dostawa zawiera mniej produktów niż w dokumentach?",
-    "Co zrobić, jeśli towar jest uszkodzony?",
-    "Jak skompletować zamówienie?",
-    "Co sprawdzić przed inwentaryzacją?",
-    "Co zrobić, gdy skaner magazynowy nie działa?",
-    "Co zrobić, gdy system WMS nie działa?",
-    "Jak postąpić, gdy towar znajduje się w złej lokalizacji?",
-    "Co zrobić, gdy pobrano niewłaściwy produkt?",
-    "Co zrobić, gdy brakuje towaru na półce?",
-    "Jak postąpić w przypadku różnic inwentaryzacyjnych?",
-    "Co zrobić, gdy towar zostanie uszkodzony w magazynie?",
-    "Co zrobić, gdy zepsuje się wózek magazynowy?"
-]
- sample=st.selectbox("Przykładowe pytanie",["Wybierz…"]+examples)
- q=st.text_area("Twoje pytanie",value="" if sample=="Wybierz…" else sample,placeholder="Np. Co zrobić, jeśli liczba sztuk nie zgadza się z dokumentem?")
- use_ai=st.toggle("Użyj AI API, jeśli klucz jest skonfigurowany",value=True)
+    st.subheader("Zadaj pytanie")
+
+    examples = [
+        "Co zrobić, gdy dostawa zawiera mniej produktów niż w dokumentach?",
+        "Co zrobić, jeśli towar jest uszkodzony?",
+        "Jak skompletować zamówienie?",
+        "Co sprawdzić przed inwentaryzacją?",
+        "Co zrobić, gdy skaner magazynowy nie działa?",
+        "Co zrobić, gdy system WMS nie działa?",
+        "Jak postąpić, gdy towar znajduje się w złej lokalizacji?",
+        "Co zrobić, gdy pobrano niewłaściwy produkt?",
+        "Co zrobić, gdy brakuje towaru na półce?",
+        "Jak postąpić w przypadku różnic inwentaryzacyjnych?",
+        "Co zrobić, gdy towar zostanie uszkodzony w magazynie?",
+        "Co zrobić, gdy zepsuje się wózek magazynowy?"
+    ]
+
+    sample = st.selectbox("Przykładowe pytanie", ["Wybierz..."] + examples)
+
+    q = st.text_area(
+        "Twoje pytanie",
+        value="" if sample == "Wybierz..." else sample,
+        placeholder="Np. Co zrobić, jeśli liczba sztuk nie zgadza się z dokumentem?"
+    )
+
+    use_ai = st.toggle("Użyj AI API, jeśli klucz jest skonfigurowany", value=True)
+
  if st.button("Uzyskaj odpowiedź",type="primary"):
   if not q.strip(): st.warning("Najpierw wpisz pytanie.")
   else:
