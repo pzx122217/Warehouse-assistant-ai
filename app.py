@@ -83,15 +83,15 @@ with chat:
             or phrase in p["category"].lower()
             or any(phrase in k.lower() for k in p.get("keywords", []))
         ]
- if filtered:
-        for p in filtered:
-            with st.expander(p["category"] + " — " + p["title"]):
-                for i, step in enumerate(p["steps"], 1):
-                    st.write(f"{i}. {step}")
-                st.warning(p["warning"])
-    else:
-        st.info("Nie znaleziono procedury. Spróbuj wpisać inne słowo.")
-
+  
+        if filtered:
+            for p in filtered:
+                with st.expander(p["category"] + " — " + p["title"]):
+                    for i, step in enumerate(p["steps"], 1):
+                        st.write(f"{i}. {step}")
+                    st.warning(p["warning"])
+        else:
+            st.info("Nie znaleziono procedury. Spróbuj wpisać inne słowo.")
 with checks:
     st.subheader("Checklista przed przyjęciem dostawy")
 
