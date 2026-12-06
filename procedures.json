@@ -76,4 +76,211 @@
     ],
     "warning": "Nie koryguj stanów bez zatwierdzenia."
   }
+{
+  "title": "Różnice inwentaryzacyjne",
+  "category": "Inwentaryzacja",
+  "keywords": [
+    "różnice inwentaryzacyjne",
+    "różnic inwentaryzacyjnych",
+    "brak podczas inwentaryzacji",
+    "nadwyżka magazynowa",
+    "niedobór magazynowy",
+    "niezgodny stan magazynowy"
+  ],
+  "steps": [
+    "Wstrzymaj zatwierdzenie niezgodnego wyniku.",
+    "Przelicz towar ponownie.",
+    "Sprawdź lokalizację i dokumenty magazynowe.",
+    "Porównaj wynik z danymi w systemie WMS.",
+    "Zapisz rodzaj i wielkość różnicy.",
+    "Poinformuj przełożonego.",
+    "Sporządź protokół zgodnie z procedurą firmy."
+  ],
+  "warning": "Nie zmieniaj samodzielnie stanów magazynowych bez upoważnienia."
+},
+{
+  "title": "Nieprawidłowa lokalizacja towaru",
+  "category": "Składowanie",
+  "keywords": [
+    "zła lokalizacja",
+    "nieprawidłowa lokalizacja",
+    "towar na złym regale",
+    "produkt w złym miejscu",
+    "błędna lokalizacja magazynowa"
+  ],
+  "steps": [
+    "Sprawdź oznaczenie produktu i jego indeks.",
+    "Zweryfikuj lokalizację w systemie WMS.",
+    "Sprawdź oznaczenia regałów i miejsc składowania.",
+    "Poinformuj przełożonego o niezgodności.",
+    "Przenieś towar wyłącznie zgodnie z otrzymanym poleceniem.",
+    "Zaktualizuj lokalizację w systemie zgodnie z uprawnieniami."
+  ],
+  "warning": "Nie zmieniaj lokalizacji w systemie bez potwierdzenia fizycznego przemieszczenia towaru."
+},
+{
+  "title": "Brak etykiety lub kodu kreskowego",
+  "category": "Identyfikacja towaru",
+  "keywords": [
+    "brak etykiety",
+    "brak kodu kreskowego",
+    "nieczytelna etykieta",
+    "uszkodzona etykieta",
+    "nie można zeskanować produktu"
+  ],
+  "steps": [
+    "Odłóż towar do wyznaczonego miejsca kontroli.",
+    "Sprawdź oznaczenia produktu i dokumenty dostawy.",
+    "Spróbuj ustalić indeks produktu.",
+    "Poinformuj przełożonego o braku oznaczenia.",
+    "Poproś o ponowne oznakowanie zgodnie z procedurą firmy.",
+    "Sprawdź poprawność etykiety przed dalszą obsługą."
+  ],
+  "warning": "Nie twórz samodzielnie nowych etykiet bez potwierdzenia danych produktu."
+},
+{
+  "title": "Zagubiona paleta",
+  "category": "Lokalizacja towaru",
+  "keywords": [
+    "zagubiona paleta",
+    "brak palety",
+    "nie można znaleźć palety",
+    "zaginiony towar",
+    "brak jednostki paletowej"
+  ],
+  "steps": [
+    "Sprawdź ostatnią zarejestrowaną lokalizację palety.",
+    "Zweryfikuj numer palety i dokumenty magazynowe.",
+    "Sprawdź historię przemieszczeń w systemie WMS.",
+    "Zapytaj pracowników odpowiedzialnych za daną strefę.",
+    "Poinformuj przełożonego o braku palety.",
+    "Sporządź zgłoszenie zgodnie z procedurą firmy."
+  ],
+  "warning": "Nie oznaczaj palety jako odnalezionej bez fizycznego potwierdzenia."
+},
+{
+  "title": "Pomyłka podczas kompletacji",
+  "category": "Kompletacja",
+  "keywords": [
+    "pomyłka podczas kompletacji",
+    "błędna kompletacja",
+    "zły produkt w zamówieniu",
+    "nieprawidłowa ilość",
+    "pomyłka przy pakowaniu"
+  ],
+  "steps": [
+    "Wstrzymaj dalsze przygotowanie błędnego zamówienia.",
+    "Porównaj produkty z listą kompletacyjną.",
+    "Sprawdź indeksy, warianty i ilości produktów.",
+    "Oddziel błędnie pobrany towar.",
+    "Poinformuj przełożonego o pomyłce.",
+    "Popraw kompletację zgodnie z instrukcją firmy.",
+    "Ponownie zweryfikuj kompletność zamówienia."
+  ],
+  "warning": "Nie wysyłaj zamówienia przed ponowną kontrolą."
+},
+{
+  "title": "Brak miejsca w magazynie",
+  "category": "Składowanie",
+  "keywords": [
+    "brak miejsca w magazynie",
+    "pełny magazyn",
+    "brak wolnej lokalizacji",
+    "przepełniony regał",
+    "brak miejsca na paletę"
+  ],
+  "steps": [
+    "Sprawdź dostępne lokalizacje magazynowe.",
+    "Zweryfikuj wolne miejsca w systemie WMS.",
+    "Poinformuj przełożonego o braku miejsca.",
+    "Ustal możliwość wykorzystania innej zatwierdzonej lokalizacji.",
+    "Zastosuj się do polecenia osoby odpowiedzialnej za magazyn.",
+    "Zaktualizuj lokalizację zgodnie z uprawnieniami."
+  ],
+  "warning": "Nie blokuj dróg transportowych ani wyjść ewakuacyjnych."
+},
+{
+  "title": "Uszkodzenie towaru podczas składowania",
+  "category": "Reklamacje i uszkodzenia",
+  "keywords": [
+    "uszkodzenie podczas składowania",
+    "uszkodzony towar na regale",
+    "spadnięty towar",
+    "uszkodzona paleta",
+    "towar zniszczony w magazynie"
+  ],
+  "steps": [
+    "Zabezpiecz miejsce zdarzenia.",
+    "Nie przemieszczaj uszkodzonego towaru bez oceny bezpieczeństwa.",
+    "Sprawdź zakres widocznych uszkodzeń.",
+    "Wykonaj dokumentację fotograficzną, jeśli jest to dozwolone.",
+    "Poinformuj przełożonego.",
+    "Odseparuj uszkodzony towar zgodnie z instrukcją.",
+    "Sporządź raport uszkodzenia."
+  ],
+  "warning": "Nie dopuszczaj do dalszego obrotu uszkodzonym towarem bez decyzji osoby uprawnionej."
+},
+{
+  "title": "Awaria wózka widłowego",
+  "category": "Sprzęt magazynowy",
+  "keywords": [
+    "awaria wózka widłowego",
+    "zepsuty wózek",
+    "wózek nie działa",
+    "usterka wózka",
+    "problem z wózkiem widłowym"
+  ],
+  "steps": [
+    "Zatrzymaj pracę urządzenia w bezpiecznym miejscu.",
+    "Zabezpiecz wózek przed przypadkowym uruchomieniem.",
+    "Poinformuj przełożonego o awarii.",
+    "Zgłoś usterkę osobie odpowiedzialnej za sprzęt.",
+    "Oznacz urządzenie jako niesprawne zgodnie z procedurą.",
+    "Korzystaj z innego sprawnego sprzętu wyłącznie po uzyskaniu zgody."
+  ],
+  "warning": "Nie używaj niesprawnego wózka i nie naprawiaj go samodzielnie bez odpowiednich uprawnień."
+},
+{
+  "title": "Niezgodność numeru partii produktu",
+  "category": "Kontrola jakości",
+  "keywords": [
+    "niezgodny numer partii",
+    "błędny numer partii",
+    "inna partia produktu",
+    "numer partii",
+    "niezgodność partii",
+    "data ważności"
+  ],
+  "steps": [
+    "Wstrzymaj przyjęcie lub wydanie niezgodnego towaru.",
+    "Sprawdź numer partii na opakowaniu produktu.",
+    "Porównaj oznaczenie z dokumentacją dostawy.",
+    "Zweryfikuj dane w systemie WMS.",
+    "Odseparuj niezgodną partię.",
+    "Poinformuj przełożonego.",
+    "Zapisz niezgodność zgodnie z procedurą firmy."
+  ],
+  "warning": "Nie zmieniaj numerów partii ani danych identyfikacyjnych samodzielnie."
+},
+{
+  "title": "Brak towaru na regale",
+  "category": "Uzupełnianie zapasów",
+  "keywords": [
+    "brak towaru na regale",
+    "pusty regał",
+    "brak produktu",
+    "uzupełnianie regału",
+    "brak zapasu",
+    "towar niedostępny"
+  ],
+  "steps": [
+    "Sprawdź stan produktu w systemie WMS.",
+    "Zweryfikuj lokalizację zapasu w magazynie.",
+    "Sprawdź, czy towar znajduje się w strefie zapasowej.",
+    "Poinformuj przełożonego o braku produktu.",
+    "Uzupełnij regał zgodnie z przydzielonym zadaniem.",
+    "Potwierdź wykonanie operacji w systemie zgodnie z uprawnieniami."
+  ],
+  "warning": "Nie pobieraj towaru z niezweryfikowanej lokalizacji."
+}
 ]
