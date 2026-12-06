@@ -196,7 +196,6 @@ with chat:
         placeholder="Np. Co zrobić, jeśli liczba sztuk nie zgadza się z dokumentem?"
     )
     use_ai = st.toggle("Użyj AI API, jeśli klucz jest skonfigurowany", value=True)
-
     if st.button("Uzyskaj odpowiedź", type="primary"):
         if not q.strip():
             st.warning("Najpierw wpisz pytanie.")
@@ -212,11 +211,9 @@ with chat:
                 answer or local,
                 "odpowiedz_asystenta.txt"
             )
-
    if note: st.caption(note)
    st.markdown(answer or local)
    st.download_button("Pobierz odpowiedź TXT",answer or local,"odpowiedz_asystenta.txt")
- 
 with procs:
     st.subheader("Przykładowe procedury magazynowe")
 
