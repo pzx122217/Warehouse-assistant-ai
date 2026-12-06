@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Niezgodność ilościowa przy przyjęciu dostawy",
+    "category": "Przyjęcie dostawy",
+    "keywords": [
+      "brak",
+      "mniej",
+      "ilość",
+      "sztuk",
+      "dostawa",
+      "dokument",
+      "niezgodność"
+    ],
+    "steps": [
+      "Wstrzymaj zatwierdzenie niezgodnej ilości.",
+      "Przelicz towar ponownie.",
+      "Porównaj wynik z dokumentem dostawy i zamówieniem.",
+      "Zapisz rzeczywistą ilość i wielkość różnicy.",
+      "Poinformuj przełożonego.",
+      "Sporządź protokół zgodnie z procedurą firmy."
+    ],
+    "warning": "Nie zmieniaj samodzielnie dokumentów ani stanów bez upoważnienia."
+  },
+  {
+    "title": "Uszkodzony towar",
+    "category": "Reklamacje",
+    "keywords": [
+      "uszkodzony",
+      "uszkodzenie",
+      "zniszczony",
+      "reklamacja"
+    ],
+    "steps": [
+      "Oddziel uszkodzony towar.",
+      "Wykonaj zdjęcia uszkodzeń.",
+      "Zapisz liczbę uszkodzonych sztuk.",
+      "Poinformuj przełożonego.",
+      "Przygotuj protokół szkody."
+    ],
+    "warning": "Nie wyrzucaj opakowania przed decyzją."
+  },
+  {
+    "title": "Kompletowanie zamówienia",
+    "category": "Kompletacja",
+    "keywords": [
+      "kompletacja",
+      "kompletowanie",
+      "zamówienie",
+      "picking"
+    ],
+    "steps": [
+      "Sprawdź numer zamówienia.",
+      "Zweryfikuj lokalizację produktu.",
+      "Pobierz właściwy indeks i wariant.",
+      "Porównaj ilość z listą.",
+      "Potwierdź operację w WMS."
+    ],
+    "warning": "Nie zastępuj brakującego produktu samodzielnie."
+  },
+  {
+    "title": "Inwentaryzacja",
+    "category": "Inwentaryzacja",
+    "keywords": [
+      "inwentaryzacja",
+      "spis",
+      "stan",
+      "zapas",
+      "liczenie"
+    ],
+    "steps": [
+      "Sprawdź harmonogram.",
+      "Przygotuj skaner i arkusze.",
+      "Policz towary według indeksu i jednostki.",
+      "Zapisz wyniki.",
+      "Zgłoś różnice."
+    ],
+    "warning": "Nie koryguj stanów bez zatwierdzenia."
+  }
+]
