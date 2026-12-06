@@ -138,15 +138,21 @@ def load_data():
     except Exception:
         return DEFAULT
 procedures=load_data()
-
 def matches_for(q):
- q=q.lower()
- found=[]
- for p in procedures:
-score = sum(k.lower() in q for k in p.get("keywords", []))
-  if score: found.append((score,p))
- return [p for _,p in sorted(found,key=lambda x:x[0],reverse=True)[:2]]
-
+    q = q.lower()
+    found = []
+    for p in procedures:
+        score = sum(
+            k.lower() in q
+            for k in p.get("keywords", [])
+        )
+        if score:
+            found.append((score, p))
+    return [p for _, p in sorted(
+        found,
+        key=lambda x: x[0],
+        reverse=True
+    )[:2]]
 def local_reply(q):
  found=matches_for(q)
  if not found:
