@@ -69,8 +69,7 @@ with chat:
    st.download_button("Pobierz odpowiedź TXT",answer or local,"odpowiedz_asystenta.txt")
   with procs:
     st.subheader("Przykładowe procedury magazynowe")
-
-    search = st.text_input(
+ search = st.text_input(
         "🔎 Wyszukaj procedurę",
         placeholder="Np. uszkodzony towar, dostawa, inwentaryzacja..."
     )
