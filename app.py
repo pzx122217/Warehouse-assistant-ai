@@ -174,21 +174,28 @@ def ai_reply(q, context):
 chat,procs,checks,reports=st.tabs(["💬 Zapytaj asystenta","📚 Procedury","☑️ Checklisty","📝 Raport błędu"])
 
 with chat:
-    st.subheader("Zadaj pytanie")
-    examples = [
-        "Co zrobić, gdy dostawa zawiera mniej produktów niż w dokumentach?",
-        "Co zrobić, jeśli towar jest uszkodzony?",
-        "Jak skompletować zamówienie?",
-        "Co sprawdzić przed inwentaryzacją?",
-        "Co zrobić, gdy skaner magazynowy nie działa?",
-        "Co zrobić, gdy system WMS nie działa?",
-        "Jak postąpić, gdy towar znajduje się w złej lokalizacji?",
-        "Co zrobić, gdy pobrano niewłaściwy produkt?",
-        "Co zrobić, gdy brakuje towaru na półce?",
-        "Jak postąpić w przypadku różnic inwentaryzacyjnych?",
-        "Co zrobić, gdy towar zostanie uszkodzony w magazynie?",
-        "Co zrobić, gdy zepsuje się wózek magazynowy?"
-    ]
+    st.subheader("Zadaj pytanie")   
+examples = [
+    "Co zrobić, gdy dostawa zawiera mniej produktów niż w dokumentach?",
+    "Co zrobić, jeśli towar jest uszkodzony?",
+    "Jak skompletować zamówienie?",
+    "Co sprawdzić przed inwentaryzacją?",
+    "Jak postąpić w przypadku różnic inwentaryzacyjnych?",
+    "Co zrobić, gdy skaner magazynowy nie działa?",
+    "Jak postąpić, gdy nie można znaleźć palety?",
+    "Co zrobić, gdy towar znajduje się na niewłaściwym regale?",
+    "Jak postąpić w przypadku braku etykiety na produkcie?",
+    "Co zrobić, gdy podczas kompletacji pobrano niewłaściwy produkt?",
+    "Jak postąpić w przypadku awarii wózka widłowego?",
+    "Co zrobić, gdy w magazynie brakuje miejsca na dostawę?",
+    "Jak zgłosić uszkodzenie towaru podczas składowania?",
+    "Co zrobić, gdy numer partii produktu nie zgadza się z dokumentacją?",
+    "Jak postąpić w przypadku braku towaru na regale?",
+    "Co zrobić, gdy system WMS nie działa?",
+    "Jak postąpić w przypadku pomyłki podczas pakowania zamówienia?",
+    "Co zrobić, gdy dostawa przyjechała bez dokumentów?",
+    "Jak postąpić w przypadku uszkodzenia opakowania zbiorczego?"
+]
     sample = st.selectbox("Przykładowe pytanie", ["Wybierz..."] + examples)
     q = st.text_area(
         "Twoje pytanie",
