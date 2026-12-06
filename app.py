@@ -211,9 +211,6 @@ with chat:
                 answer or local,
                 "odpowiedz_asystenta.txt"
             )
-   if note: st.caption(note)
-   st.markdown(answer or local)
-   st.download_button("Pobierz odpowiedź TXT",answer or local,"odpowiedz_asystenta.txt")
 with procs:
     st.subheader("Przykładowe procedury magazynowe")
 
