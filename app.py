@@ -67,18 +67,15 @@ with chat:
    if note: st.caption(note)
    st.markdown(answer or local)
    st.download_button("Pobierz odpowiedź TXT",answer or local,"odpowiedz_asystenta.txt")
-  
-with procs:
+  with procs:
     st.subheader("Przykładowe procedury magazynowe")
 
     search = st.text_input(
         "🔎 Wyszukaj procedurę",
         placeholder="Np. uszkodzony towar, dostawa, inwentaryzacja..."
     )
-
-    filtered = procedures
-
-    if search.strip():
+ filtered = procedures
+ if search.strip():
         phrase = search.lower()
         filtered = [
             p for p in procedures
@@ -86,8 +83,7 @@ with procs:
             or phrase in p["category"].lower()
             or any(phrase in k.lower() for k in p.get("keywords", []))
         ]
-
-    if filtered:
+ if filtered:
         for p in filtered:
             with st.expander(p["category"] + " — " + p["title"]):
                 for i, step in enumerate(p["steps"], 1):
@@ -96,10 +92,39 @@ with procs:
     else:
         st.info("Nie znaleziono procedury. Spróbuj wpisać inne słowo.")
 
- for t in tasks:
-  if st.checkbox(t): done.append(t)
- st.caption(f"Wykonano {len(done)} z {len(tasks)} czynności.")
- st.download_button("Pobierz checklistę","\n".join(("[x] " if t in done else "[ ] ")+t for t in tasks),"checklista_przyjecia.txt")
+with checks:
+    st.subheader("Checklista przed przyjęciem dostawy")
+
+    tasks = [
+        "Sprawdź numer dostawy i dokumenty.",
+        "Zweryfikuj stan opakowań.",
+        "Porównaj indeksy produktów z dokumentem.",
+        "Przelicz ilości i sprawdź jednostki miary.",
+        "Odnotuj braki, nadwyżki lub uszkodzenia.",
+        "Zgłoś niezgodności przełożonemu.",
+        "Zatwierdź przyjęcie zgodnie z uprawnieniami."
+    ]
+
+    done = []
+
+    for t in tasks:
+        if st.checkbox(t):
+            done.append(t)
+
+    st.caption(
+        f"Wykonano {len(done)} z {len(tasks)} czynności."
+    )
+
+    st.download_button(
+        "Pobierz checklistę",
+        "\n".join(
+            ("[x] " if t in done else "[ ] ") + t
+            for t in tasks
+        ),
+        "checklista_przyjecia.txt"
+    )
+
+ 
 with reports:
  st.subheader("Generator raportu niezgodności")
  c1,c2=st.columns(2)
