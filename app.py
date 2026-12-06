@@ -138,7 +138,8 @@ def load_data():
     except Exception:
         return DEFAULT
 procedures=load_data()
-
+st.sidebar.write("Liczba procedur:", len(procedures))
+st.sidebar.write("Wczytane procedury:", [p.get("title") for p in procedures])
 def matches_for(q):
  q=q.lower()
  found=[]
