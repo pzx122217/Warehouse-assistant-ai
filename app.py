@@ -19,7 +19,14 @@ ALIASES = {'Niezgodność ilościowa przy przyjęciu dostawy': ['Co zrobić, gdy
 # Dodatkowe warianty językowe, które często pojawiają się w pytaniach pracowników.
 ALIASES["Różnice inwentaryzacyjne"].extend([
     "więcej towaru niż system", "więcej produktów niż w systemie",
-    "nadwyżka podczas liczenia", "za dużo towaru w magazynie"
+    "więcej produktów niż pokazuje system", "więcej towaru niż pokazuje system",
+    "nadwyżka podczas liczenia", "za dużo towaru w magazynie",
+    "W magazynie mamy więcej produktów, niż pokazuje system. Co powinnam zrobić?",
+    "W magazynie jest więcej produktów niż pokazuje system",
+    "Stan fizyczny magazynu jest większy niż stan pokazany w systemie",
+    "Rzeczywista ilość towaru jest większa niż ilość w systemie WMS",
+    "W magazynie jest nadwyżka produktów względem systemu",
+    "Podczas sprawdzania stanu magazynu znalazłam więcej towaru niż w systemie"
 ])
 ALIASES["Zagubiona paleta"].extend([
     "paleta zniknęła", "paleta jest zagubiona"
@@ -112,7 +119,9 @@ def find_procedure(question):
         title = procedure["title"]
         for alias in ALIASES.get(title, []):
             a = normalize(alias)
-            if q == a or (len(q) >= 12 and q in a):
+            # Alias może być zarówno całym pytaniem, jak i fragmentem
+            # dłuższego, naturalnie sformułowanego pytania użytkownika.
+            if q == a or (len(q) >= 12 and q in a) or (len(a) >= 12 and a in q):
                 return procedure, 1.0
 
     # Następnie analizujemy podobieństwo tekstowe TF-IDF:
