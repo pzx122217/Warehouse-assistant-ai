@@ -33,6 +33,44 @@ ALIASES["Brak towaru na regale"].extend([
 ALIASES["Uszkodzony towar"].extend([
     "opakowanie jest rozerwane", "towar przyjechał uszkodzony"
 ])
+# Dodatkowe pytania testowe i naturalne warianty opisów sytuacji.
+# Każdy wariant kieruje do procedury, która już istnieje w bazie.
+ALIASES["Nieprawidłowa lokalizacja towaru"].extend([
+    "Znalazłam produkt na magazynie, ale leży na innym regale, niż pokazuje system. Co powinnam zrobić?",
+    "Produkt leży na innym regale niż pokazuje system",
+    "Towar znajduje się na innej półce niż w systemie WMS",
+    "Znalazłam towar w innej lokalizacji niż wskazana w systemie",
+    "Produkt jest odłożony na niewłaściwym regale"
+])
+ALIASES["Uszkodzony towar"].extend([
+    "Dostaję produkt, który jest pęknięty i nie nadaje się do sprzedaży. Jak powinnam postąpić?",
+    "Produkt jest pęknięty i nie nadaje się do sprzedaży",
+    "Towar jest pęknięty",
+    "Produkt jest rozbity lub pęknięty",
+    "Otrzymałam uszkodzony produkt"
+])
+ALIASES["Brak etykiety lub kodu kreskowego"].extend([
+    "Mam produkt, którego nie mogę zeskanować, ponieważ nie ma na nim kodu kreskowego. Co powinnam zrobić?",
+    "Nie mogę zeskanować produktu, bo nie ma kodu kreskowego",
+    "Produkt nie ma kodu kreskowego i nie da się go zeskanować",
+    "Brakuje kodu kreskowego na produkcie"
+])
+ALIASES["Pomyłka podczas kompletacji"].extend([
+    "Podczas pakowania zauważyłam, że do zamówienia trafił niewłaściwy produkt. Co powinnam zrobić?",
+    "Do zamówienia podczas pakowania trafił niewłaściwy produkt",
+    "Podczas pakowania zauważyłam zły produkt w zamówieniu",
+    "Spakowano niewłaściwy produkt do zamówienia",
+    "W paczce jest inny produkt niż zamówiony"
+])
+ALIASES["Brak towaru na regale"].extend([
+    "Poszłam pobrać produkt z regału, ale półka jest pusta. Jak sprawdzić, czy towar jest dostępny w magazynie?",
+    "Półka jest pusta, ale chcę sprawdzić, czy towar jest dostępny w magazynie",
+    "Nie ma produktu na regale, czy jest zapas w magazynie",
+    "Regał jest pusty, a produkt może być w strefie zapasowej",
+    "Nie mogę znaleźć produktu na półce"
+])
+
+
 
 def normalize(text):
     text = str(text or "").lower().strip()
