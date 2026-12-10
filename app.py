@@ -168,10 +168,11 @@ def matches_for(q):
         key=lambda x: x[1],
         reverse=True
     )
-    return [
-        procedures[i]
-        for i, score in ranked[:2]
-        if score > 0
+   return [
+    procedures[i]
+    for i, score in ranked[:1]
+    if score >= 0.05
+]
     ]
 def local_reply(q):
  found=matches_for(q)
