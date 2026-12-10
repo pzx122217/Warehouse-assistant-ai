@@ -1,6 +1,8 @@
 import json, os
 from datetime import date
 import streamlit as st
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 st.set_page_config(page_title="Warehouse Assistant AI", page_icon="📦", layout="wide")
 st.title("📦 Warehouse Assistant AI")
@@ -139,20 +141,38 @@ def load_data():
         return DEFAULT
 procedures=load_data()
 def matches_for(q):
-    q = q.lower()
-    found = []
+    documents = []
     for p in procedures:
-        score = sum(
-            k.lower() in q
-            for k in p.get("keywords", [])
-        )
-        if score:
-            found.append((score, p))
-    return [p for _, p in sorted(
-        found,
-        key=lambda x: x[0],
+        text = " ".join([
+            p.get("title", ""),
+            p.get("category", ""),
+            " ".join(p.get("keywords", [])),
+            " ".join(p.get("steps", [])),
+            p.get("warning", "")
+        ])
+        documents.append(text)
+    if not q.strip() or not documents:
+        return []
+    vectorizer = TfidfVectorizer(
+        lowercase=True,
+        ngram_range=(1, 2),
+        sublinear_tf=True
+    )
+    matrix = vectorizer.fit_transform(documents + [q])
+    similarities = cosine_similarity(
+        matrix[-1],
+        matrix[:-1]
+    ).flatten()
+    ranked = sorted(
+        enumerate(similarities),
+        key=lambda x: x[1],
         reverse=True
-    )[:2]]
+    )
+    return [
+        procedures[i]
+        for i, score in ranked[:2]
+        if score > 0
+    ]
 def local_reply(q):
  found=matches_for(q)
  if not found:
