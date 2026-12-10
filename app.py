@@ -139,7 +139,7 @@ def load_data():
         return DEFAULT
     except Exception:
         return DEFAULT
-procedures=load_data()
+procedures=load_data(
 def matches_for(q):
     documents = []
     for p in procedures:
@@ -168,11 +168,10 @@ def matches_for(q):
         key=lambda x: x[1],
         reverse=True
     )
-   return [
-    procedures[i]
-    for i, score in ranked[:1]
-    if score >= 0.05
-]
+    return [
+        procedures[i]
+        for i, score in ranked[:1]
+        if score >= 0.05
     ]
 def local_reply(q):
  found=matches_for(q)
