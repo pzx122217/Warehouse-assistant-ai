@@ -139,7 +139,7 @@ def load_data():
         return DEFAULT
     except Exception:
         return DEFAULT
-procedures=load_data(
+procedures=load_data()
 def matches_for(q):
     documents = []
     for p in procedures:
